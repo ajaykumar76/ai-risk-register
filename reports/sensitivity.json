@@ -1,0 +1,106 @@
+[
+  {
+    "id": "R10",
+    "base_score": 16,
+    "median_rank": 2.0,
+    "rank_5pct": 1.0,
+    "rank_95pct": 6.0,
+    "p_top3": 0.7504
+  },
+  {
+    "id": "R01",
+    "base_score": 12,
+    "median_rank": 2.0,
+    "rank_5pct": 1.0,
+    "rank_95pct": 7.0,
+    "p_top3": 0.6648
+  },
+  {
+    "id": "R02",
+    "base_score": 10,
+    "median_rank": 6.0,
+    "rank_5pct": 2.0,
+    "rank_95pct": 12.0,
+    "p_top3": 0.2308
+  },
+  {
+    "id": "R08",
+    "base_score": 10,
+    "median_rank": 6.0,
+    "rank_5pct": 2.0,
+    "rank_95pct": 12.0,
+    "p_top3": 0.2344
+  },
+  {
+    "id": "R07",
+    "base_score": 9,
+    "median_rank": 7.0,
+    "rank_5pct": 2.0,
+    "rank_95pct": 11.0,
+    "p_top3": 0.15
+  },
+  {
+    "id": "R09",
+    "base_score": 8,
+    "median_rank": 8.0,
+    "rank_5pct": 2.0,
+    "rank_95pct": 13.0,
+    "p_top3": 0.1238
+  },
+  {
+    "id": "R12",
+    "base_score": 8,
+    "median_rank": 8.0,
+    "rank_5pct": 2.0,
+    "rank_95pct": 12.0,
+    "p_top3": 0.126
+  },
+  {
+    "id": "R04",
+    "base_score": 6,
+    "median_rank": 10.0,
+    "rank_5pct": 4.0,
+    "rank_95pct": 13.0,
+    "p_top3": 0.0338
+  },
+  {
+    "id": "R03",
+    "base_score": 5,
+    "median_rank": 3.0,
+    "rank_5pct": 1.0,
+    "rank_95pct": 10.0,
+    "p_top3": 0.5032
+  },
+  {
+    "id": "R11",
+    "base_score": 4,
+    "median_rank": 12.0,
+    "rank_5pct": 6.0,
+    "rank_95pct": 13.0,
+    "p_top3": 0.0014
+  },
+  {
+    "id": "R13",
+    "base_score": 4,
+    "median_rank": 10.0,
+    "rank_5pct": 5.0,
+    "rank_95pct": 13.0,
+    "p_top3": 0.0052
+  },
+  {
+    "id": "R05",
+    "base_score": 3,
+    "median_rank": 8.0,
+    "rank_5pct": 2.0,
+    "rank_95pct": 12.0,
+    "p_top3": 0.1248
+  },
+  {
+    "id": "R06",
+    "base_score": 2,
+    "median_rank": 9.0,
+    "rank_5pct": 3.0,
+    "rank_95pct": 13.0,
+    "p_top3": 0.0514
+  }
+]

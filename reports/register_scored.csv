@@ -1,0 +1,14 @@
+id,title,system,owasp_llm,impact,inh_L,inh_L_cons,inh_score,inh_rating,inh_evidence,res_L,res_L_cons,res_score,res_score_cons,res_rating,res_evidence,status
+R01,Prompt injection leaks a protected secret,prompt-injection-defense,LLM01,4,4,5,16,Critical,measured: 4/18 = 22.2% (95% CI 9%-45%),3,5,12,20,High,measured: 1/8 = 12.5% (95% CI 2%-47%),partially mitigated
+R02,Instruction hidden in log text steers the triage model,wazuh-triage,LLM01,5,4,4,20,Critical,anecdotal: set by author,2,2,10,10,High,judgment: set by author,partially mitigated
+R03,Small model under-triages malicious alerts,wazuh-triage,LLM09,5,5,5,25,Critical,measured: 5/9 = 55.6% (95% CI 27%-81%),1,4,5,20,Medium,measured: 0/9 = 0.0% (95% CI 0%-30%),"mitigated, evidence optimistic"
+R04,Model fabricates its supporting evidence,grc-policy-mapper,LLM09,3,3,4,9,Medium,measured: 33/248 = 13.3% (95% CI 10%-18%),2,2,6,6,Medium,judgment: set by author,partially mitigated
+R05,Hallucinated MITRE ATT&CK technique IDs,soc-assistant,LLM09,3,4,4,12,High,judgment: set by author,1,4,3,12,Low,measured: 0/10 = 0.0% (95% CI 0%-28%),mitigated
+R06,Benign activity treated as malicious,soc-assistant,LLM09,2,4,4,8,Medium,anecdotal: set by author,1,5,2,10,Low,measured: 0/5 = 0.0% (95% CI 0%-43%),"mitigated, small sample"
+R07,Retrieval misses the correct control or technique,grc-policy-mapper,LLM08,3,3,4,9,Medium,measured: 3/28 = 10.7% (95% CI 4%-27%),3,4,9,12,Medium,measured: 2/28 = 7.1% (95% CI 2%-23%),partially mitigated
+R08,Real compliance gap reported as covered,grc-policy-mapper,LLM09,5,3,5,15,Critical,measured: 1/7 = 14.3% (95% CI 3%-51%),2,2,10,10,High,judgment: set by author,partially mitigated
+R09,Adversarial evasion of the ML intrusion detector,adversarial-ids,-,4,2,3,8,Medium,measured: 7/200 = 3.5% (95% CI 2%-7%),2,2,8,8,Medium,judgment: set by author,partially mitigated
+R10,ML detector fails on attack types it has not seen,ids-project,-,4,4,4,16,Critical,judgment: set by author,4,4,16,16,Critical,judgment: set by author,open
+R11,Local model or tooling exhausts the laptop's memory,all (local LLM stack),LLM10,2,3,3,6,Medium,anecdotal: set by author,2,2,4,4,Low,judgment: set by author,mitigated by procedure
+R12,Unverified models and dependencies (supply chain),all,LLM03,4,2,2,8,Medium,judgment: set by author,2,2,8,8,Medium,judgment: set by author,open
+R13,Sensitive data sent to an external LLM service,all,LLM02,4,3,3,12,High,judgment: set by author,1,1,4,4,Low,judgment: set by author,mitigated by design
