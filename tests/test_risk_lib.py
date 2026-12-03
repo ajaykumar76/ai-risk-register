@@ -1,6 +1,11 @@
+import sys
+from pathlib import Path
+
 import pytest
 
-from src.risk_lib import band, likelihood, rating, wilson
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from risk_lib import band, likelihood, rating, wilson
 
 
 @pytest.mark.parametrize(
