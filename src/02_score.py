@@ -18,7 +18,9 @@ import numpy as np
 
 from risk_lib import likelihood, rating
 
-reg = json.load(open("data/risks.json", encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[1]
+with (ROOT / "data" / "risks.json").open(encoding="utf-8") as file:
+    reg = json.load(file)
 rows = []
 for r in reg["risks"]:
     i, s = likelihood(r["inherent"]), likelihood(r["residual"])
@@ -34,8 +36,12 @@ for r in reg["risks"]:
         "status": r["status"],
     })
 
-Path("reports").mkdir(exist_ok=True)
-with open("reports/register_scored.csv", "w", newline="", encoding="utf-8") as f:
+reports_dir = ROOT / "reports"
+reports_dir.mkdir(exist_ok=True)
+if not rows:
+    raise ValueError("Risk register contains no risks to score.")
+
+with (reports_dir / "register_scored.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
     w.writeheader()
     w.writerows(rows)
@@ -67,5 +73,5 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 5.5))
 heatmap(axes[0], "inh_L", "Inherent risk (before mitigations)")
 heatmap(axes[1], "res_L", "Residual risk (after mitigations)")
 plt.tight_layout()
-plt.savefig("reports/heatmap.png", dpi=150)
+plt.savefig(reports_dir / "heatmap.png", dpi=150)
 print("\nSaved reports/register_scored.csv and reports/heatmap.png")
