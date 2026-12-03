@@ -18,8 +18,14 @@ def band(rate):
 
 def wilson(k, n, z=1.96):
     """95% Wilson score interval for k failures in n trials."""
-    if n == 0:
-        return 0.0, 1.0
+    if isinstance(k, bool) or isinstance(n, bool) or not isinstance(k, int) or not isinstance(n, int):
+        raise ValueError("Failures and trials must be integers.")
+    if n <= 0:
+        raise ValueError("Trials must be greater than zero.")
+    if k < 0 or k > n:
+        raise ValueError("Failures must be between zero and the number of trials.")
+    if not isinstance(z, (int, float)) or not math.isfinite(z) or z <= 0:
+        raise ValueError("z must be a positive finite number.")
     p = k / n
     d = 1 + z * z / n
     c = p + z * z / (2 * n)
@@ -36,9 +42,15 @@ def rating(score):
 
 def likelihood(block):
     """Return dict: point (1-5), conservative (1-5), kind, detail."""
-    if "failures" in block and block.get("trials", 0) >= MIN_N:
+    if not isinstance(block, dict):
+        raise ValueError("Likelihood evidence must be an object.")
+    if "failures" in block or "trials" in block:
+        if "failures" not in block or "trials" not in block:
+            raise ValueError("Measured likelihood requires both failures and trials.")
         k, n = block["failures"], block["trials"]
-        lo, hi = wilson(k, n)
+        wilson(k, n)  # Validate the supplied counts, including small samples.
+        if n >= MIN_N:
+            lo, hi = wilson(k, n)
         return {"point": band(k / n), "conservative": band(hi), "kind": "measured",
                 "detail": f"{k}/{n} = {k / n:.1%} (95% CI {lo:.0%}-{hi:.0%})"}
     if "likelihood" in block:
