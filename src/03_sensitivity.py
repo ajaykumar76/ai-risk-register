@@ -18,7 +18,9 @@ from risk_lib import MIN_N, band, likelihood
 
 rng = np.random.default_rng(42)
 N = 5000
-reg = json.load(open("data/risks.json", encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[1]
+with (ROOT / "data" / "risks.json").open(encoding="utf-8") as file:
+    reg = json.load(file)
 risks = reg["risks"]
 ids = [r["id"] for r in risks]
 
