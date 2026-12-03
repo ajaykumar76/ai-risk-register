@@ -21,13 +21,13 @@ except (OSError, json.JSONDecodeError) as exc:
     sys.exit(1)
 
 if not isinstance(reg, dict):
-    print("PROBLEMS:\\n  - Top-level JSON value must be an object.")
+    print("PROBLEMS:\n  - Top-level JSON value must be an object.")
     sys.exit(1)
 
 owasp = reg.get("owasp_llm_top10_2025")
 risks = reg.get("risks")
 errors, seen = [], set()
-NIST_RE = re.compile(r"^(GOVERN|MAP|MEASURE|MANAGE) \\d\\.\\d{1,2}$")
+NIST_RE = re.compile(r"^(GOVERN|MAP|MEASURE|MANAGE) \d\.\d{1,2}$")
 
 if not isinstance(owasp, dict):
     errors.append("owasp_llm_top10_2025 must be an object.")
@@ -80,7 +80,7 @@ for index, risk in enumerate(risks, start=1):
         except (TypeError, ValueError, KeyError) as exc:
             errors.append(f"{rid}.{key}: {exc}")
 
-print(f"{len(reg['risks'])} risks checked (rates need >= {MIN_N} trials, otherwise a manual likelihood is required)")
+print(f"{len(risks)} risks checked (rates need >= {MIN_N} trials, otherwise a manual likelihood is required)")
 if errors:
     print("PROBLEMS:")
     print("\n".join("  - " + e for e in errors))
